@@ -11,7 +11,19 @@
             <x-ui.button type="submit" class="mt-4">Submit</x-ui.button>
         </form>
     @endif
+    <br>
+
+    <div>
+        <h3 class="text-lg font-medium text-gray-800 mb-4">Participants</h3>
+        <ul class="divide-y divide-gray-100">
+
+            @foreach ($this->participants as $participant)
+                <li class="py-2 px-2 hover:bg-gray-50">{{ $participant }}</li>
+            @endforeach
+        </ul>
+    </div>
 </div>
+
 
 
 {{--

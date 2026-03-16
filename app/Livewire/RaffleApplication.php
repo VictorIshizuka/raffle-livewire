@@ -5,7 +5,9 @@ namespace App\Livewire;
 use App\Models\Applicant;
 use App\Models\Raffle;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
@@ -18,7 +20,8 @@ class RaffleApplication extends Component
     public ?string $email = null;
     public bool $success = false;
 
-    public function mount(){
+    public function mount()
+    {
         $this->raffle = Raffle::inRandomOrder()->first();
     }
 
@@ -44,6 +47,13 @@ class RaffleApplication extends Component
         ]);
 
         $this->success = true;
+    }
+
+    #[Computed]
+    public function participants():Collection
+    {
+        return $this->raffle->applicants
+            ->map(fn($applicant) => preg_replace('/(?<=.{2}).(?=.*@)/u', '*', $applicant->email));
     }
 
     public function render(): View
