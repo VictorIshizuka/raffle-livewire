@@ -11,7 +11,7 @@ Route::get('/login', Login::class)->middleware('guest')->name('login');
 Route::get('/', RaffleApplication::class)->name('home');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/admin/raffle', Raffle::class)->name('admin.raffle');
+    Route::get('/admin/raffle', Raffle::class)->middleware('can:admin')->name('admin.raffle');
 
     Route::get('/logout', LogoutController::class)->name('logout');
 });
