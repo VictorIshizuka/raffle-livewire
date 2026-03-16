@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        Raffle::factory(1)->create();
+        Raffle::factory(30)->create();
 
         User::factory()->create([
             'name' => 'Test User',
