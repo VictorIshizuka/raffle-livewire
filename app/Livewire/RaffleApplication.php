@@ -19,6 +19,7 @@ class RaffleApplication extends Component
     public ?Raffle $raffle = null;
     public ?string $email = null;
     public bool $success = false;
+    public ?string $winner = null;
 
     public function mount()
     {
@@ -34,6 +35,11 @@ class RaffleApplication extends Component
                 Rule::unique('applicants', 'email')->where('raffle_id', $this->raffle->id)
             ],
         ];
+    }
+
+    public function getWinner(){
+        $winner = $this->raffle->applicants()->inRandomOrder()->first();
+        $this->winner = $winner->email;
     }
 
     public function save()

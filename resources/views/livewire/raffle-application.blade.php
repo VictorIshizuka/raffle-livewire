@@ -11,9 +11,10 @@
             <x-ui.button type="submit" class="mt-4">Submit</x-ui.button>
         </form>
     @endif
+
     <br>
 
-    <div>
+    <div class="border border-gray-200 rounded-lg p-4">
         <h3 class="text-lg font-medium text-gray-800 mb-4">Participants</h3>
         <ul class="divide-y divide-gray-100">
 
@@ -22,26 +23,14 @@
             @endforeach
         </ul>
     </div>
+
+    <br>
+
+    @if ($winner)
+        <div class="flex flex-col items-center justify-center p-4 bg-green-100 border border-green-400 rounded">
+            <h1 class="text-2xl font-bold">the winner is:</h1>
+            <p class="mt-2">{{ $winner }}</p>
+        </div>
+    @endif
+    <x-ui.button type="button" wire:click="getWinner" class="mt-4">Draw the winner</x-ui.button>
 </div>
-
-
-
-{{--
-wire:model.live  -- a cada tecla digitada
-wire:model.blur  -- quando sai do campo
-wire:model.live.debounce -- atualiza a cada  tempo definido 1s ou mais
-wire:model.defer
-
-os payloads contem = snapshot, updates, calls
-
-Área	Antes	Agora
-Events	emit()	dispatch()
-Listeners	$listeners	#[On]
-Validation	$rules	#[Rule]
-Model binding	wire:model	wire:model.live
-Redirect	redirect()	$this->redirect()
-Routes	controller	Livewire page
-Computed	manual	#[Computed]
-Layout	Blade	#[Layout]
-
---}}
