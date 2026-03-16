@@ -1,4 +1,4 @@
-<div>
+<x-ui.card>
     <h1 class="text-2xl font-bold mb-4">Raffle Application :: {{ $raffle->name }}</h1>
     @if ($success)
         <div class="flex flex-col items-center justify-center p-4 bg-green-100 border border-green-400 rounded">
@@ -14,8 +14,8 @@
 
     <br>
 
-    <div class="border border-gray-200 rounded-lg p-4">
-        <h3 class="text-lg font-medium text-gray-800 mb-4">Participants</h3>
+    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+        <h3 class="text-lg font-medium text-gray-800 dark:text-gray-300 mb-4">Participants</h3>
         <ul class="divide-y divide-gray-100">
 
             @foreach ($this->participants as $participant)
@@ -33,4 +33,4 @@
         </div>
     @endif
     <x-ui.button type="button" wire:click="getWinner" class="mt-4">Draw the winner</x-ui.button>
-</div>
+</x-ui.card>
