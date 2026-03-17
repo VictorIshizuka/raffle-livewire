@@ -9,7 +9,7 @@ use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-#[On('raffle:refresh')]
+#[On('raffle::refresh')]
 class Table extends Component
 {
      use WithPagination;
