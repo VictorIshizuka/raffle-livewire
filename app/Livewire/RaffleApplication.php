@@ -19,9 +19,10 @@ class RaffleApplication extends Component
     public bool $success = false;
     public ?string $winner = null;
 
-    public function mount()
+    public function mount(Raffle $raffle)
     {
-        $this->raffle = Raffle::inRandomOrder()->first();
+        $this->authorize('onlyPublished', $raffle);
+        $this->raffle = $raffle;
     }
 
     public function rules()
@@ -35,7 +36,8 @@ class RaffleApplication extends Component
         ];
     }
 
-    public function getWinner(){
+    public function getWinner()
+    {
         $winner = $this->raffle->applicants()->inRandomOrder()->first();
         $this->winner = $winner->email;
     }
@@ -54,7 +56,7 @@ class RaffleApplication extends Component
     }
 
     #[Computed]
-    public function participants():Collection
+    public function participants(): Collection
     {
         return $this->raffle->applicants
             ->map(fn($applicant) => preg_replace('/(?<=.{2}).(?=.*@)/u', '*', $applicant->email));
