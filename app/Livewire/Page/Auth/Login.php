@@ -12,10 +12,10 @@ class Login extends Component
 {
 
     #[Validate(['required', 'email'])]
-    public string $email = '';
+    public ?string $email = null;
 
     #[Validate(['required', 'string'])]
-    public string $password = '';
+    public ?string $password = null;
 
     public function handle()
     {

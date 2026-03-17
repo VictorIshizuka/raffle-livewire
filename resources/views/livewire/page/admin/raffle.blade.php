@@ -1,3 +1,5 @@
 <div>
-    <livewire:raffle.table/>
+    <livewire:raffle.create />
+
+    <livewire:raffle.table />
 </div>

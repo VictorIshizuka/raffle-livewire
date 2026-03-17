@@ -14,8 +14,6 @@ use Livewire\Component;
 class RaffleApplication extends Component
 {
 
-    // #[Validate(['required', 'email', 'unique:applicants,email'])]
-
     public ?Raffle $raffle = null;
     public ?string $email = null;
     public bool $success = false;
