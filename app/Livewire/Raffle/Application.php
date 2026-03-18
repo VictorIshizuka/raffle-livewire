@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Livewire\Raffle;
 
 use App\Models\Applicant;
 use App\Models\Raffle;
@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 
-class RaffleApplication extends Component
+class Application extends Component
 {
 
     public ?Raffle $raffle = null;
@@ -27,7 +27,6 @@ class RaffleApplication extends Component
         $this->authorize('onlyPublished', $raffle);
 
         $this->raffle = $raffle;
-
     }
 
     public function rules(): array
@@ -46,51 +45,6 @@ class RaffleApplication extends Component
             ]
 
         ];
-
-    }
-
-    #[Computed]
-    public function winners(): int
-    {
-
-        return $this->raffle->winners()->count();
-
-    }
-
-    public function getWinner(): void
-    {
-
-        $this->authorize('drawWinner', $this->raffle);
-
-        if ($this->raffle->applicants()->count() < 2) {
-
-            $this->addError('winner', 'At least two participants are required to perform the draw.');
-
-            return;
-
-        }
-
-        $winners = $this->raffle->winners->pluck('applicant_id')->toArray();
-
-        $winner = $this->raffle->applicants()
-            ->whereNotIn('id', $winners)
-            ->inRandomOrder()
-            ->first();
-
-        if (!$winner) {
-
-            $this->addError('winner', 'No more participants available for the draw.');
-
-            return;
-
-        }
-
-        $this->raffle->winners()->create([
-
-            'applicant_id' => $winner->id
-
-        ]);
-
     }
 
     public function save(): void
@@ -105,7 +59,6 @@ class RaffleApplication extends Component
         ]);
 
         $this->success = true;
-
     }
 
     #[Computed]
@@ -119,11 +72,10 @@ class RaffleApplication extends Component
             preg_replace("/(?<=.{2}).(?=.*@)/u", '*', $applicant->email)
 
         );
-
     }
 
     public function render(): View
     {
-        return view('livewire.raffle-application');
+        return view('livewire.raffle.application');
     }
 }

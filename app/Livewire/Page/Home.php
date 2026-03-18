@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Livewire\Page;
 
 use App\Models\Raffle;
 
@@ -25,6 +25,6 @@ class Home extends Component
 
     public function render(): View
     {
-        return view('livewire.home');
+        return view('livewire.page.home');
     }
 }

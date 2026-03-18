@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Applicant;
 use App\Models\Raffle;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -18,7 +19,9 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        Raffle::factory(30)->create();
+        Raffle::factory(30)
+            ->has(Applicant::factory()->count(20), 'applicants')
+            ->create();
 
         User::factory()->create([
             'name' => 'Test User',
