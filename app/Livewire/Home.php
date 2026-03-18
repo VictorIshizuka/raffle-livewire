@@ -18,9 +18,9 @@ class Home extends Component
     {
 
         return Raffle::query()
+            ->withCount('applicants', 'winners')
             ->whereNotNull('published_at')
             ->get();
-
     }
 
     public function render(): View
