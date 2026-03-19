@@ -48,21 +48,18 @@ Nesta versão, o projeto evoluiu para o  **TALL Stack** , focando em uma experi�
 ### Passo a Passo
 
 1. **Clone o projeto:**
-   **Bash**
 
    ```
    git clone https://github.com/VictorIshizuka/raffle-livewire.git
    cd raffle-livewire
    ```
 2. **Instale as dependências:**
-   **Bash**
 
    ```
    composer install
    npm install
    ```
 3. **Ambiente e Banco de Dados:**
-   **Bash**
 
    ```
    cp .env.example .env
@@ -71,13 +68,11 @@ Nesta versão, o projeto evoluiu para o  **TALL Stack** , focando em uma experi�
    php artisan migrate --seed
    ```
 4. **Rodar Testes (Pest):**
-   **Bash**
 
    ```
    php artisan test
    ```
 5. **Execução:**
-   **Bash**
 
    ```
    php artisan serve
@@ -88,7 +83,7 @@ Nesta versão, o projeto evoluiu para o  **TALL Stack** , focando em uma experi�
 
 ## 💡 Práticas de Estudo
 
-Este projeto foi desenvolvido para consolidar o conhecimento no  **TALL Stack** , aplicando padrões de segurança de alto nível e garantindo a qualidade do código através de testes unitários e de integração com  **Pest** .
+Este projeto foi desenvolvido para consolidar o conhecimento no  **TALL Stack** , aplicando padrões de segurança e garantindo a qualidade do código através de testes com  **Pest** .
 
 ---
 
