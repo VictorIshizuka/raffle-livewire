@@ -4,16 +4,30 @@ O **Raffle Livewire** é uma aplicação de sorteios em tempo real desenvolvida 
 
 ---
 
-## 🏛️ Arquitetura e Novas Abordagens
+## 🏛️ Arquitetura
 
 Este projeto marca a evolução da arquitetura MVC tradicional para um modelo de  **Componentes Reativos** .
 
-* **Livewire Subcomponents:** Organização da interface em pequenos componentes reutilizáveis, facilitando a manutenção e o estado da aplicação.
-* **Alpine.js Integration:** Utilizado para manipular estados de interface que não exigem uma viagem ao servidor (como abrir/fechar modais e dropdowns), melhorando a performance.
-* **Rate Limiter:** Implementação de controle de requisições para evitar abusos e ataques de força bruta em sorteios e logins.
-* **Legacy ModelBinding:** Configuração específica para lidar com resoluções de modelos de forma personalizada em rotas legadas ou específicas.
+## Novas Abordagens e Reatividade (TALL Stack)
 
----
+Nesta versão, o projeto evoluiu para o  **TALL Stack** , focando em uma experiência de usuário (UX) fluida e sem recarregamentos de página.
+
+### **Reatividade Avançada com Livewire & Alpine.js**
+
+* **Sincronização de Estados (Entangle):** Uso do `entangle` para manter o estado do front-end (Alpine) em perfeita harmonia com o back-end (Livewire), permitindo modais e animações instantâneas.
+* **Subcomponentes Reativos:** A interface foi fragmentada em componentes menores, permitindo que apenas partes específicas da tela sejam atualizadas durante o sorteio.
+* **Navegação Instantânea:** Implementação do conceito de SPA (Single Page Application) dentro do Laravel, eliminando o "refresh" entre as páginas de administração e visualização.
+
+### **Segurança e Performance**
+
+* **Controle de Requisições (Rate Limiting):** Proteção contra automação e spam nos sorteios, limitando a quantidade de ações que um usuário pode realizar em um intervalo de tempo.
+* **Legacy ModelBinding:** Configuração refinada para garantir a compatibilidade e a resolução automática de modelos em rotas complexas.
+* **Políticas de Acesso (Policies):** Camada de autorização robusta que impede que usuários não autorizados visualizem ou manipulem sorteios alheios.
+
+### **Qualidade de Software**
+
+* **Testes com Pest PHP:** Suíte de testes moderna e legível, cobrindo o frontend com Livewire.
+* **Gerenciamento de Sessão:** Fluxo de logout aprimorado para garantir a limpeza completa dos estados reativos e tokens de sessão.
 
 ## 🛠️ Tecnologias e Funcionalidades Aplicadas
 
@@ -22,15 +36,6 @@ Este projeto marca a evolução da arquitetura MVC tradicional para um modelo de
 * **Livewire v3:** Gerenciamento de estado do servidor diretamente no Blade.
 * **Tailwind CSS:** Estilização utilitária para uma interface responsiva e moderna.
 * **Componentização:** Divisão da lógica em subcomponentes Livewire para maior coesão.
-
-### **Segurança e Qualidade**
-
-* **Policies:** Camada de autorização para garantir que apenas criadores gerenciem seus sorteios.
-* **Rate Limiting:** Proteção de rotas críticas contra excesso de tentativas.
-* **Pest PHP:** Suíte de testes automatizados garantindo que a lógica de negócio (como a escolha do vencedor) esteja sempre correta.
-* **Logout Seguro:** Implementação robusta do conceito de encerramento de sessão e invalidação de tokens.
-
----
 
 ## 🔧 Instalação e Configuração
 
